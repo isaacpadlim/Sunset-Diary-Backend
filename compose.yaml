@@ -1,0 +1,34 @@
+# Entorno LOCAL opcional para probar antes de Easypanel.
+# Copiar .env.example a .env.local-compose y ajustar credenciales si se usa.
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sunset_diary
+      POSTGRES_USER: sunset_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Definir POSTGRES_PASSWORD en shell o archivo env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sunset_app -d sunset_diary"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://sunset_app:${POSTGRES_PASSWORD}@db:5432/sunset_diary
+      PGSSLMODE: disable
+      API_KEY: ${API_KEY:-}
+    ports:
+      - '3000:3000'
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  pgdata:

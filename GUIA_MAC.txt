@@ -1,0 +1,23 @@
+PASOS EN TU MAC
+
+1) Descargar y descomprimir Sunset_Diary_Backend_Easypanel.zip.
+2) Abrir Terminal en la carpeta descomprimida:
+   cd ~/Downloads/Sunset_Diary_Backend_Easypanel
+3) Crear un repositorio GitHub vacío (ej. Sunset-Diary-Backend).
+4) Inicializar y subir esta carpeta por separado:
+   git init
+   git add .
+   git commit -m "Preparar API REST Docker y PostgreSQL para Easypanel"
+   git branch -M main
+   git remote add origin https://github.com/TU_USUARIO/Sunset-Diary-Backend.git
+   git push -u origin main
+5) Easypanel: PostgreSQL privado y App Dockerfile en el mismo proyecto.
+6) Crear la tabla ejecutando database/schema.sql en PostgreSQL Easypanel.
+7) Poner DATABASE_URL (URL interna) en Environment del servicio App.
+8) Configurar el dominio HTTPS y probar /api/health, /api/db-check, /api/sunsets.
+9) Enviar dominio público para adaptar/validar Flutter.
+
+NOTA: El código API de esta carpeta se ha reconstruido a partir del esquema SQL
+verificado y de la interfaz conocida de Sunset Diary. No se pudo acceder al
+server.js original del Mac para hacer una comparación byte a byte. Antes de
+sustituir tu servidor local, validar el ciclo GET/POST/PUT/DELETE con datos de prueba.
